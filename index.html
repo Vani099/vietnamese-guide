@@ -13,5 +13,14 @@ $('#reset').onclick=()=>{clearAll();$('#label').scrollIntoView()};
 for(let a of document.querySelectorAll('nav a,.row a'))a.onclick=()=>{clearAll();$(a.hash).scrollIntoView()};
 input.onkeydown=e=>{if(e.key==='Enter')input.blur()};refresh();
 let current;tts?.getVoices();$('main').onclick=e=>{let b=e.target.closest('button');if(!b)return;let v=b.querySelector('span').textContent;if(!tts||!window.SpeechSynthesisUtterance){msg.textContent='当前预览不支持发音，请用浏览器打开';return}current=null;tts.cancel();$('.playing')?.classList.remove('playing');let u=current=new SpeechSynthesisUtterance(v);u.lang='vi-VN';let voice=tts.getVoices().find(x=>/^vi([-_]|$)/i.test(x.lang));if(voice)u.voice=voice;u.rate=.8;b.classList.add('playing');msg.textContent='点读 · '+v;u.onend=u.onerror=x=>{if(current!==u)return;b.classList.remove('playing');msg.textContent=x.type==='error'?'无法播放，请检查设备的越南语语音和网络':'点击词条再次播放 · '+v};tts.speak(u)}
+</script><style>body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}#goTop{position:fixed;z-index:99;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));background:#134941;color:#fff;border:1px solid #ffffff50;border-radius:28px;padding:0 19px;height:46px;width:auto;box-shadow:0 3px 14px #123c3633;font:600 15px system-ui;cursor:pointer;white-space:nowrap}#goTop[hidden]{display:none}#goTop:active{background:#23695c}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}</style>
+<button type="button" id="goTop" hidden>↑ 回到顶部</button>
+<script>
+const goTop=document.getElementById('goTop');
+function updateTopButton(){goTop.hidden=window.scrollY<160}
+window.addEventListener('scroll',updateTopButton,{passive:true});
+window.addEventListener('pageshow',updateTopButton);
+goTop.onclick=()=>window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+updateTopButton();
 </script></html>
 
